@@ -1,0 +1,240 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ====== CUSTOM CURSOR WITH ICON ====== */
+* {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23FFD700" stroke-width="2"><circle cx="12" cy="12" r="10" opacity="0.3"/><circle cx="12" cy="12" r="3" fill="%23FFD700"/></svg>') 12 12, auto;
+}
+
+button,
+a,
+input,
+[role="button"],
+.clickable {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%2339FF14" stroke-width="2"><circle cx="12" cy="12" r="10" opacity="0.5"/><circle cx="12" cy="12" r="4" fill="%2339FF14"/></svg>') 12 12, pointer;
+}
+
+/* ====== CUSTOM SCROLLBAR ====== */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0a0014;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #4B0082;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #FFD700;
+}
+
+/* ====== GLOBAL ====== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #050010;
+    color: #fff;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* ====== PERFORMANCE OPTIMIZATION ====== */
+.will-change-transform {
+    will-change: transform;
+}
+
+.will-change-opacity {
+    will-change: opacity;
+}
+
+/* ====== PRELOADER ====== */
+.preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #050010;
+}
+
+.preloader-ring {
+    width: 80px;
+    height: 80px;
+    border: 3px solid transparent;
+    border-top-color: #FFD700;
+    border-radius: 50%;
+    animation: preloader-spin 1s linear infinite;
+    position: relative;
+}
+
+.preloader-ring::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 3px solid transparent;
+    border-top-color: #39FF14;
+    border-radius: 50%;
+    animation: preloader-spin 0.6s linear infinite reverse;
+}
+
+@keyframes preloader-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ====== PERSPECTIVE ====== */
+.perspective-1000 {
+    perspective: 1000px;
+}
+
+.preserve-3d {
+    transform-style: preserve-3d;
+}
+
+/* ====== GLOW EFFECTS ====== */
+.text-glow-gold {
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.6), 0 0 40px rgba(255, 215, 0, 0.3), 0 0 80px rgba(255, 215, 0, 0.1);
+}
+
+.text-glow-green {
+    text-shadow: 0 0 10px rgba(57, 255, 20, 0.6), 0 0 40px rgba(57, 255, 20, 0.3);
+}
+
+.text-glow-purple {
+    text-shadow: 0 0 15px rgba(75, 0, 130, 0.8), 0 0 60px rgba(75, 0, 130, 0.4);
+}
+
+/* ====== GLASSMORPHISM ====== */
+.glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-strong {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* ====== ANIMATED GRADIENT BORDER ====== */
+.gradient-border {
+    position: relative;
+}
+
+.gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, #FFD700, #4B0082, #39FF14, #FFD700);
+    background-size: 300% 300%;
+    animation: gradient-border-flow 4s ease infinite;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+@keyframes gradient-border-flow {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* ====== SPOTLIGHT (Optimized - Static) ====== */
+.spotlight {
+    background:
+        radial-gradient(ellipse 300px 400px at 20% 50%, rgba(75, 0, 130, 0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 300px 400px at 80% 30%, rgba(255, 215, 0, 0.06) 0%, transparent 70%);
+}
+
+/* ====== CUSTOM SCROLLBAR FOR LISTS ====== */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 215, 0, 0.3);
+    border-radius: 10px;
+}
+
+/* ====== CANVAS WHEEL SHADOW ====== */
+.wheel-shadow {
+    filter: drop-shadow(0 0 30px rgba(75, 0, 130, 0.6)) drop-shadow(0 0 60px rgba(255, 215, 0, 0.2));
+}
+
+/* ====== SHIMMER ====== */
+.shimmer {
+    background: linear-gradient(110deg,
+            transparent 33%,
+            rgba(255, 215, 0, 0.05) 50%,
+            transparent 67%);
+    background-size: 200% 100%;
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* ====== HOVER ANIMATIONS ====== */
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.15);
+}
+
+.hover-glow {
+    transition: box-shadow 0.3s ease;
+}
+
+.hover-glow:hover {
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+}
+
+/* ====== SCROLL PERFORMANCE ====== */
+.smooth-scroll {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
